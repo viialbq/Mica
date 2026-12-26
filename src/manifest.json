@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Mica • Spotify Mini",
+  "version": "1.3.0",
+  "description": "Control Spotify Web Player from the Mica mini player.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4/zWDCZU5rkvo6/+dnLDpsONk1fkzd8LTjeRfKWxW9XOXpuH/KBjbBQtI/pXLaeFd/rWycFPsPemZAP2YfIZonXwH9RWgOC4HcFDGvTNV4gOyZmuVLXUIsZcCsK5RdzqXWfD3aEfLy095PnPUFOp4iI0OMIg0fEM7K7UtIoaFuKiyMK4KpwMtoIuRJMlZBZsedLAmU8xSZglVFZ7okcZNLMALGxv++9+tiTAszxB/gLxxUtFyXnk3JXn/INwsuk2Gxcon8thXRpMn+KGins4NYaXow1uQcgiFyEHAUA4i47fyK2h/VzbtbDHe10/uygVymKA1Lba9lx3aWqu7erM4wIDAQAB",
+  "permissions": [
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://open.spotify.com/*"
+  ],
+  "action": {
+    "default_title": "Open Mica",
+    "default_icon": "icon.png"
+  },
+  "background": {
+    "service_worker": "bridge.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://open.spotify.com/*"
+      ],
+      "js": [
+        "player.js"
+      ]
+    }
+  ],
+  "icons": {
+    "64": "icon.png"
+  }
+}

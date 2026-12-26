@@ -1,0 +1,23 @@
+name: Windows build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: ./build.ps1
+        shell: pwsh
+      - run: node tests/mock.js
+      - run: node tests/bridge.js
+      - run: node tests/test.js
+      - run: node tests/test.js firefox
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mica-Windows
+          path: dist/Mica.exe
+          if-no-files-found: error
